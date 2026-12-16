@@ -202,6 +202,31 @@ public class TestLoadBalancerDrainingValve {
         runValve("DIS", false, false, false, null, "///", "/");
     }
 
+    @Test
+    public void testRedirectProtocolRelativeSlashBackslash() throws Exception {
+        runValve("DIS", false, false, false, null, "/\\evil.com/path", "/evil.com/path");
+    }
+
+    @Test
+    public void testRedirectProtocolRelativeBackslashSlash() throws Exception {
+        runValve("DIS", false, false, false, "foo=bar", "\\/evil.com/path", "/evil.com/path");
+    }
+
+    @Test
+    public void testRedirectProtocolRelativeMixedSlashes() throws Exception {
+        runValve("DIS", false, false, false, null, "//\\\\evil.com/path", "/evil.com/path");
+    }
+
+    @Test
+    public void testRedirectProtocolRelativeBackslashes() throws Exception {
+        runValve("DIS", false, false, false, null, "\\\\evil.com/path", "/evil.com/path");
+    }
+
+    @Test
+    public void testRedirectSingleBackslash() throws Exception {
+        runValve("DIS", false, false, false, null, "\\test/path", "/test/path");
+    }
+
     private void runValve(String jkActivation,
                           boolean validSessionId,
                           boolean expectInvokeNext,
